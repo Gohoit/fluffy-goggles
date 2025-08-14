@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random Phone Redirector</title>
+</head>
+<body>
+<script>
+(function(){
+  const numbers = [
+    'tel:+919038489068', 'tel:+918400493328', 'tel:+919286034717', 'tel:+917826026950',
+    'tel:+919850572431', 'tel:+917096111602', 'tel:+919203144184', 'tel:+919055757210',
+    'tel:+919347552430', 'tel:+919914943465', 'tel:+917358499357', 'tel:+918108032956',
+    'tel:+918086044876', 'tel:+916005587306', 'tel:+916307682928', 'tel:+918750380637',
+    'tel:+917206532482', 'tel:+918110945282', 'tel:+919588125947', 'tel:+916379406685',
+    'tel:+919866479216', 'tel:+918807642132', 'tel:+919546866503', 'tel:+918590136155',
+    'tel:+918492973843', 'tel:+918875808152', 'tel:+919741333494', 'tel:+918904410331',
+    'tel:+919329174076', 'tel:+919315341275', 'tel:+919532211157', 'tel:+918856078026',
+    'tel:+919329493664', 'tel:+919813369771', 'tel:+918434107079', 'tel:+919243513407',
+    'tel:+918260215439', 'tel:+918625007228', 'tel:+919985585214', 'tel:+919387799542',
+    'tel:+919104269463', 'tel:+917893272200', 'tel:+916264952744', 'tel:+919735313709',
+    'tel:+919667025254', 'tel:+919934092311'
+  ];
+
+  function getRandomNumber(){
+    const idx = Math.floor(Math.random() * numbers.length);
+    return numbers[idx];
+  }
+
+  function tryRedirect(){
+    const hash = location.hash || '';
+    const q = new URLSearchParams(hash.replace(/^#/, ''));
+    const id = q.get('id');
+    if(id === 'random'){
+      const target = getRandomNumber();
+      location.href = target;
+    } else {
+      document.body.innerHTML = 'Use #id=random in the URL to get a random number.';
+    }
+  }
+
+  tryRedirect();
+})();
+</script>
+</body>
+</html>
